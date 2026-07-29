@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluetooth car by Vaishnav Balpande</title>
+<meta name="description" content="Drive a four-motor car from any Bluetooth terminal app. If the phone drops out, the car stops.">
+<link rel="canonical" href="https://nodenexus.github.io/Arduino-Bluetooth-Control-Car/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bluetooth car by Vaishnav Balpande">
+<meta property="og:description" content="Drive a four-motor car from any Bluetooth terminal app. If the phone drops out, the car stops.">
+<meta property="og:url" content="https://nodenexus.github.io/Arduino-Bluetooth-Control-Car/">
+<meta property="og:image" content="https://nodenexus.github.io/Arduino-Bluetooth-Control-Car/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/Arduino-Bluetooth-Control-Car">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>Bluetooth car</h1><p class="lead">Drive a four-motor car from any Bluetooth terminal app. If the phone drops out, the car stops.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/Arduino-Bluetooth-Control-Car">See the code</a><a class="pill" href="#build">Build it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div id="stage"></div></div>
+<div class="world"><h2>Try it here</h2><p class="about">A simulation that follows the rules of the sketch. Change what the sensors see.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">Tap a direction once and the car stops by itself after two seconds. Hold it to keep driving.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Drives forward, back, left and right from single letters.</li><li>Has ten speed steps and full speed.</li><li>Stops two seconds after the last command, so losing the link never leaves it running.</li><li>Ignores the line endings that terminal apps add.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Wiring</h2><div><h3>You need</h3><ul><li>Arduino Uno</li><li>L293D motor shield (Adafruit Motor Shield v1 type)</li><li>HC-05 Bluetooth module</li><li>1 kΩ and 2 kΩ resistor</li><li>Four DC gear motors, wheels and a chassis</li><li>Battery pack for the motors</li></ul></div></div>
+<div><div class="panel"><table class="wiring"><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th aria-hidden="true"></th><th scope="col" class="edge">Arduino Uno</th></tr></thead><tbody><tr><th scope="rowgroup" class="partname" rowspan="2">HC-05</th><td class="pinname">TXD<small>unplug while uploading</small></td><td class="wire" aria-hidden="true" style="--wire:#c8553d"></td><td class="edge">D0</td></tr><tr><td class="pinname">RXD<small>through a 1 kΩ / 2 kΩ divider, the module takes 3.3 V signals</small></td><td class="wire" aria-hidden="true" style="--wire:#d39a2c"></td><td class="edge">D1</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Front left motor</th><td class="pinname">both wires<small>on the shield</small></td><td class="wire" aria-hidden="true" style="--wire:#4f8a5b"></td><td class="edge">M1</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Front right motor</th><td class="pinname">both wires<small>on the shield</small></td><td class="wire" aria-hidden="true" style="--wire:#4877a8"></td><td class="edge">M2</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Rear left motor</th><td class="pinname">both wires<small>on the shield</small></td><td class="wire" aria-hidden="true" style="--wire:#8a68ae"></td><td class="edge">M3</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Rear right motor</th><td class="pinname">both wires<small>on the shield</small></td><td class="wire" aria-hidden="true" style="--wire:#7d828a"></td><td class="edge">M4</td></tr></tbody></table></div><div class="text" style="margin-top:28px"><p>Feed the motors from the shield's power terminal, with its PWR jumper removed, and the Arduino separately.</p></div></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Build it</h2><div><h3>Libraries</h3><ul><li>Adafruit Motor Shield library 1.0.1</li></ul></div></div>
+<div><ol class="steps"><li><div>Unplug the HC-05 from D0 and D1. The upload uses the same pins.</div></li><li><div>Open <code>Arduino-Bluetooth-Control-Car.ino</code> in the Arduino IDE, choose the board <strong>Arduino Uno</strong> and upload.</div></li><li><div>Plug the HC-05 back in, pair your phone with it (the PIN is usually 1234 or 0000) and connect with a Bluetooth serial app.</div></li><li><div>If a wheel turns the wrong way, swap its two wires.</div></li></ol><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Send</th><th scope="col" role="columnheader">What happens</th></tr></thead><tbody><tr role="row"><td role="cell"><code>F</code><br><code>B</code></td><td role="cell">Forward, backward</td></tr><tr role="row"><td role="cell"><code>L</code><br><code>R</code></td><td role="cell">Turn on the spot, left or right</td></tr><tr role="row"><td role="cell"><code>S</code></td><td role="cell">Stop</td></tr><tr role="row"><td role="cell"><code>0 to 9</code></td><td role="cell">Speed, slow to fast</td></tr><tr role="row"><td role="cell"><code>q</code></td><td role="cell">Full speed</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>FAILSAFE_MS</code></td><td role="cell">2000</td><td role="cell">Stop after this long without a command. Set 0 if your app sends a letter only once.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>The HC-05 is classic Bluetooth, so it does not work with an iPhone.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The sketch compiles for the <strong>Arduino Uno</strong> (arduino:avr 1.8.8), and GitHub compiles it again on every push. The code was rewritten in December 2026 and has not run on a real board since. Check the wiring and try it without a load first.</p></div></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../Biometric-Door-Lock/"><span>Next project</span><b>Fingerprint door lock</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/btcar.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
